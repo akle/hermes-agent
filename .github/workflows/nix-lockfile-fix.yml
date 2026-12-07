@@ -28,7 +28,7 @@ jobs:
        && github.event.issue.pull_request != null
        && contains(github.event.comment.body, '[x] **Apply lockfile fix**')
        && !contains(github.event.changes.body.from, '[x] **Apply lockfile fix**'))
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && 'jog-4vcpu' || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - name: Authorize & resolve PR

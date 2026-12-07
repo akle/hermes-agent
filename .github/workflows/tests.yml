@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && 'jog-4vcpu' || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:
       - name: Checkout code
@@ -54,7 +54,7 @@ jobs:
           NOUS_API_KEY: ""
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'push' && 'jog-4vcpu' || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - name: Checkout code
